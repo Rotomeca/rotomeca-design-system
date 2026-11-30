@@ -55,6 +55,8 @@ button {
   border-radius: var(--_radius, var(--ds-button-radius));
   cursor: pointer;
   user-select: none;
+  overflow: hidden;
+  isolation: isolate;
 
   // Anneau de focus : l'écart s'anime de 0 à 2 px (RGAA 10.7).
   outline: 3px solid transparent;
@@ -64,7 +66,8 @@ button {
     background-color var(--_d-instant) var(--_ease),
     color var(--_d-instant) var(--_ease),
     border-color var(--_d-instant) var(--_ease),
-    transform var(--_d-short) var(--_ease),
+    transform var(--_d-short) var(--_ease-pop),
+    box-shadow var(--_d-medium) var(--_ease),
     outline-offset var(--_d-short) var(--_ease),
     outline-color var(--_d-short) var(--_ease);
 
@@ -109,6 +112,43 @@ button {
   #spinner {
     animation: rds-button-spin 0.9s linear infinite;
   }
+}
+
+// Ambiance Programmation : lueur et balayage lumineux sur les boutons pleins (inactifs hors ambiance).
+button:not([data-variant='secondary']):not([data-variant='tertiary']) {
+  &:hover:not(:disabled):not([aria-busy='true']),
+  &:focus-visible {
+    box-shadow: 0 6px calc(var(--_fx-glow) * 20px) calc(var(--_fx-glow) * -6px)
+      color-mix(in srgb, var(--_bg) calc(var(--_fx-glow) * 70%), transparent);
+  }
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 38%) 50%, transparent 70%);
+  opacity: var(--_fx-sweep);
+  transform: translateX(-120%);
+}
+
+button[data-variant='secondary']::after,
+button[data-variant='tertiary']::after {
+  display: none;
+}
+
+button:hover:not(:disabled)::after {
+  transform: translateX(120%);
+  transition: transform calc(var(--_fx-sweep) * 700ms) var(--_ease);
+}
+
+.label,
+rds-icon,
+slot {
+  position: relative;
+  z-index: 1;
 }
 
 .variant-filled(warning);

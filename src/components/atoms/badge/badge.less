@@ -60,10 +60,33 @@ each(@tones, {
 
 .dot {
   display: none;
+  position: relative;
   width: 0.5rem;
   height: 0.5rem;
   background: currentcolor;
   border-radius: 50%;
+}
+
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentcolor;
+  border-radius: 50%;
+  opacity: 0;
+  animation: rds-pulse calc(var(--_fx-pulse) * 1.6s) var(--_ease) infinite;
+}
+
+@keyframes rds-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
 }
 
 :host([dot]) .dot {

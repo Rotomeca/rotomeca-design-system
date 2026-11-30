@@ -20,6 +20,7 @@ const TEMPLATE = (
     </div>
     <div class="track" part="track">
       <div class="bar" part="bar"></div>
+      <div class="stripes"></div>
     </div>
   </>
 );
