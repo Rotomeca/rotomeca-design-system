@@ -23,7 +23,9 @@
   height: 1.25rem;
   border: 2px solid var(--ds-control-border);
   border-radius: 50%;
-  transition: border-color var(--_d-medium) var(--_ease);
+  transition:
+    border-color var(--_d-medium) var(--_ease),
+    box-shadow var(--_d-medium) var(--_ease);
 }
 
 .dot {
@@ -34,12 +36,14 @@
   opacity: 0;
   transform: scale(0);
   transition:
-    transform var(--_d-medium) var(--_ease-in),
+    transform var(--_d-medium) var(--_ease-pop),
     opacity var(--_d-short) var(--_ease);
 }
 
 :host(:state(checked)) .ring {
   border-color: var(--ds-control-checked);
+  box-shadow: 0 0 calc(var(--_fx-glow) * 12px)
+    color-mix(in srgb, var(--ds-control-checked) calc(var(--_fx-glow) * 45%), transparent);
 }
 
 :host(:state(checked)) .dot {

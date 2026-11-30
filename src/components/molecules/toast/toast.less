@@ -17,8 +17,45 @@
   color: var(--ds-text-inverse);
   background: var(--ds-background-inverse);
   border-radius: var(--ds-input-radius);
-  box-shadow: var(--ds-shadow-3);
-  animation: rds-toast-in var(--_d-long) var(--_ease-in);
+  box-shadow:
+    var(--ds-shadow-3),
+    0 0 calc(var(--_fx-glow) * 24px) color-mix(in srgb, var(--ds-input-ring-1) calc(var(--_fx-glow) * 25%), transparent);
+  animation: rds-toast-in var(--_d-long) var(--_ease-pop);
+  position: relative;
+  overflow: hidden;
+}
+
+// Minuteur : barre qui se vide en suivant la durée restante (Programmation), en pause au survol.
+.timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--ds-input-ring-1),
+    var(--ds-input-ring-2),
+    var(--ds-input-ring-3),
+    var(--ds-input-ring-4)
+  );
+  opacity: var(--_fx-sweep);
+  transform-origin: left;
+  animation: rds-toast-timer var(--_dur, 5000ms) linear forwards;
+}
+
+:host(:state(paused)) .timer {
+  animation-play-state: paused;
+}
+
+:host(:state(persistent)) .timer {
+  display: none;
+}
+
+@keyframes rds-toast-timer {
+  to {
+    transform: scaleX(0);
+  }
 }
 
 :host(:state(leaving)) .toast {

@@ -28,7 +28,8 @@
   border-radius: var(--ds-radius-xs);
   transition:
     background-color var(--_d-medium) var(--_ease),
-    border-color var(--_d-medium) var(--_ease);
+    border-color var(--_d-medium) var(--_ease),
+    box-shadow var(--_d-medium) var(--_ease);
 }
 
 svg {
@@ -61,6 +62,23 @@ path {
 :host(:state(mixed)) .box {
   background: var(--ds-control-checked);
   border-color: var(--ds-control-checked);
+  box-shadow: 0 0 calc(var(--_fx-glow) * 12px)
+    color-mix(in srgb, var(--ds-control-checked) calc(var(--_fx-glow) * 45%), transparent);
+  animation: rds-box-pop calc(var(--_fx-glow) * 320ms) var(--_ease-pop);
+}
+
+@keyframes rds-box-pop {
+  0% {
+    transform: scale(0.8);
+  }
+
+  60% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 :host(:state(checked):hover) .box,

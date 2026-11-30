@@ -40,7 +40,7 @@
   border-radius: 50%;
   transform: scale(0.667);
   transition:
-    transform var(--_d-medium) var(--_ease),
+    transform var(--_d-long) var(--_ease-pop),
     background-color var(--_d-medium) var(--_ease),
     box-shadow var(--_d-medium) var(--_ease);
 }
@@ -84,7 +84,9 @@
 
 :host(:state(checked)) .track {
   background: var(--ds-control-checked);
-  box-shadow: inset 0 0 0 2px var(--ds-control-checked);
+  box-shadow:
+    inset 0 0 0 2px var(--ds-control-checked),
+    0 0 calc(var(--_fx-glow) * 16px) color-mix(in srgb, var(--ds-control-checked) calc(var(--_fx-glow) * 45%), transparent);
 }
 
 :host(:state(checked):hover:not(:state(disabled))) .track {

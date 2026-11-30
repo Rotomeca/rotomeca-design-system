@@ -61,6 +61,15 @@ ul {
 .page[aria-current='page'] {
   color: var(--ds-text-action-primary);
   background: var(--ds-background-action-primary);
+  box-shadow: 0 0 calc(var(--_fx-glow) * 16px)
+    color-mix(in srgb, var(--ds-background-action-primary) calc(var(--_fx-glow) * 50%), transparent);
+  animation: rds-page-pop calc(var(--_fx-glow) * 300ms) var(--_ease-pop);
+}
+
+@keyframes rds-page-pop {
+  from {
+    transform: scale(0.8);
+  }
 }
 
 .nav[aria-disabled='true'] {

@@ -35,7 +35,44 @@
   transform: translateY(-2px);
   box-shadow:
     var(--ds-shadow-2),
-    inset 0 0 0 1px var(--ds-border-subtle);
+    inset 0 0 0 1px var(--ds-border-subtle),
+    0 0 calc(var(--_fx-glow) * 28px) color-mix(in srgb, var(--ds-input-ring-1) calc(var(--_fx-glow) * 25%), transparent);
+}
+
+// Ambiance Programmation : bordure aux couleurs syntaxiques qui tourne au survol / focus.
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 2px;
+  pointer-events: none;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--rds-input-angle, 0deg),
+    var(--ds-input-ring-1),
+    var(--ds-input-ring-2),
+    var(--ds-input-ring-3),
+    var(--ds-input-ring-4),
+    var(--ds-input-ring-1)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity var(--_d-long) var(--_ease);
+}
+
+:host(:state(link)) .card:hover::before,
+:host(:state(link)) .card:focus-within::before {
+  opacity: var(--_fx-border);
+  animation: rds-card-spin calc(var(--_fx-border) * 3s) linear infinite;
+}
+
+@keyframes rds-card-spin {
+  to {
+    --rds-input-angle: 360deg;
+  }
 }
 
 :host(:state(link)) .card:active {

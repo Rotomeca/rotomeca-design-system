@@ -1,4 +1,5 @@
 import { Attr, Define } from '../../../core/scripts/decorators';
+import { typeText } from '../../../core/scripts/utils/fx';
 import { TAG_DIALOG } from '../../../core/scripts/utils/tags';
 import { RotomecaIconButton } from '../../atoms/icon-button/icon-button';
 import { RotomecaIcon } from '../../atoms/icon/icon';
@@ -12,7 +13,7 @@ const TEMPLATE = (
   <dialog id="dialog" part="dialog" aria-labelledby="title">
     <header part="header">
       <RotomecaIcon class="hicon" id="hicon" hidden />
-      <h2 id="title">
+      <h2 id="title" class="fx-cursor">
         <span id="title-text"></span>
         <slot name="heading"></slot>
       </h2>
@@ -138,9 +139,16 @@ class RotomecaDialog extends BaseElementInternal {
     });
   }
 
+  /** Dernier titre écrit dans le DOM. */
+  #_heading = '';
+
   protected update(): void {
     const dialog = this.require<HTMLDialogElement>('#dialog');
-    this.require('#title-text').textContent = this.heading;
+    // Le titre n'est réécrit que dialogue fermée ou titre modifié (sinon on casse la frappe en cours).
+    if (!dialog.open || this.heading !== this.#_heading) {
+      this.#_heading = this.heading;
+      this.require('#title-text').textContent = this.heading;
+    }
     const icon = this.require('#hicon');
     icon.hidden = !this.icon;
     if (this.icon) icon.setAttribute('name', this.icon);
@@ -150,6 +158,7 @@ class RotomecaDialog extends BaseElementInternal {
 
     if (this.open && !dialog.open) {
       dialog.showModal();
+      typeText(this.require('#title-text'), this.heading, this);
       this.emit('rds-dialog:open', null);
       this.querySelector<HTMLElement>('[autofocus]')?.focus();
     } else if (!this.open && dialog.open) {

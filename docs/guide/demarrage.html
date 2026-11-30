@@ -52,12 +52,14 @@ import { toast, setTheme } from '{{npm}}';</code></pre></div>
 &lt;script type="module" src="rotomeca-design-system.js"&gt;&lt;/script&gt;</code></pre></div>
 <p>Si le script ne se charge pas, le contenu est rendu visible après 2 secondes.</p>
 
-<h2 id="theme">Thème clair / sombre</h2>
+<h2 id="theme">Ambiances et modes</h2>
 <p>
-  Le thème sombre « Sous-bois » s’active avec <code>data-theme="dark"</code> sur <code>&lt;html&gt;</code>,
-  ou avec l’API <code>setTheme('light' | 'dark' | 'system')</code>. Le composant
-  <a href="{{base}}components/theme-switcher.html"><code>rds-theme-switcher</code></a> propose cette
-  bascule à l’utilisateur et mémorise son choix.
+  Deux ambiances × deux modes : <code>data-theme="light"</code> (Automne, défaut), <code>"dark"</code>
+  (Sous-bois), <code>"code"</code> (Programmation) ou <code>"code-dark"</code> (Programmation nuit) sur
+  <code>&lt;html&gt;</code>. Ou l’API <code>setTheme({ ambiance: 'programmation', mode: 'system' })</code>.
+  Le composant
+  <a href="{{base}}components/theme-switcher.html"><code>rds-theme-switcher</code></a> propose ces deux
+  réglages à l’utilisateur et mémorise son choix. Voir <a href="{{base}}guide/ambiances.html">Ambiances</a>.
 </p>
 
 <h2 id="personnalisation">Personnalisation</h2>

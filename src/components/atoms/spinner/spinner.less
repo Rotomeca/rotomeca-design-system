@@ -30,6 +30,9 @@ svg {
   width: var(--_s);
   height: var(--_s);
   animation: rds-spinner-rotate 1.4s linear infinite;
+  filter: drop-shadow(
+    0 0 calc(var(--_fx-glow) * 4px) color-mix(in srgb, currentcolor calc(var(--_fx-glow) * 70%), transparent)
+  );
 }
 
 circle {

@@ -216,6 +216,206 @@
   --ds-shadow-3: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
+// Thème « Programmation »
+[data-theme='code'] {
+  color-scheme: light;
+  --ds-body-background-color: @code-paper;
+  --ds-body-text-color: @code-ink;
+  --ds-background-surface: @code-paper;
+  --ds-background-surface-variant: @code-mist;
+  --ds-background-surface-strong: @code-frost;
+  --ds-background-overlay: @code-paper;
+  --ds-text-default: @code-ink;
+  --ds-text-muted: @code-slate;
+  --ds-border-subtle: @code-line;
+  --ds-border-strong: @code-steel;
+  --ds-focus-ring-color: @code-blue-100;
+  --ds-background-action-primary: @code-blue-100;
+  --ds-background-action-primary-hover: @code-blue-100-hover;
+  --ds-background-action-primary-active: @code-blue-100-active;
+  --ds-text-action-primary: @code-paper;
+  --ds-background-action-secondary: @code-paper;
+  --ds-background-action-secondary-hover: @code-blue-050;
+  --ds-background-action-secondary-active: @code-blue-150;
+  --ds-text-action-secondary: @code-cyan-100;
+  --ds-text-action-secondary-button: @code-blue-100;
+  --ds-text-action-tertiary: @code-blue-100;
+  --ds-background-action-tertiary-hover: @code-blue-050;
+  --ds-background-action-tertiary-active: @code-blue-150;
+  --ds-background-action-warning: @code-orange-100;
+  --ds-background-action-warning-hover: @code-orange-100-hover;
+  --ds-background-action-warning-active: @code-orange-100-active;
+  --ds-text-action-warning: @code-paper;
+  --ds-background-action-danger: @code-red-100;
+  --ds-background-action-danger-hover: @code-red-100-hover;
+  --ds-background-action-danger-active: @code-red-100-active;
+  --ds-text-action-danger: @code-paper;
+  --ds-background-action-success: @code-green-100;
+  --ds-background-action-success-hover: @code-green-100-hover;
+  --ds-background-action-success-active: @code-green-100-active;
+  --ds-text-action-success: @code-paper;
+  --ds-text-success: @code-green-100;
+  --ds-text-warning: @code-yellow-300;
+  --ds-text-danger: @code-red-100;
+  --ds-date-color-invalid: var(--ds-text-danger);
+  --ds-input-background: @code-mist;
+  --ds-input-text: @code-ink;
+  --ds-input-hint: @code-slate;
+  --ds-input-border: @code-steel;
+  --ds-input-ring-1: @code-blue-100;
+  --ds-input-ring-2: @code-cyan-100;
+  --ds-input-ring-3: @code-violet-100;
+  --ds-input-ring-4: @code-green-100;
+  --ds-input-border-success: @code-green-100;
+  --ds-input-border-error: @code-red-100;
+  --ds-control-border: @code-steel;
+  --ds-control-checked: @code-blue-100;
+  --ds-control-checked-hover: @code-blue-100-hover;
+  --ds-control-state-layer: @code-blue-100;
+  --ds-switch-track: @code-mist;
+  --ds-switch-thumb: @code-steel;
+  --ds-switch-thumb-checked: @code-paper;
+  --ds-switch-icon-checked: @code-blue-100;
+  --ds-background-option-hover: @code-blue-050;
+  --ds-background-option-selected: @code-blue-150;
+  --ds-text-link: @code-blue-100;
+  --ds-text-link-hover: @code-blue-300;
+  --ds-text-link-visited: @code-violet-100;
+  --ds-background-inverse: @code-ink;
+  --ds-text-inverse: @code-night-text;
+  --ds-text-action-inverse: @code-blue-400;
+  --ds-background-scrim: @code-scrim;
+  --ds-background-placeholder: @code-frost;
+  --ds-background-placeholder-shine: @code-mist;
+  --ds-background-tone-neutral: @code-frost;
+  --ds-text-tone-neutral: @code-ink;
+  --ds-background-tone-neutral-bold: @code-ink;
+  --ds-text-tone-neutral-bold: @code-mist;
+  --ds-background-tone-brand: @code-blue-050;
+  --ds-text-tone-brand: @code-blue-300;
+  --ds-background-tone-brand-bold: @code-blue-100;
+  --ds-text-tone-brand-bold: @code-paper;
+  --ds-background-tone-accent: @code-yellow-050;
+  --ds-text-tone-accent: @code-yellow-300;
+  --ds-background-tone-accent-bold: @code-yellow-100;
+  --ds-text-tone-accent-bold: @code-ink;
+  --ds-background-tone-success: @code-green-050;
+  --ds-text-tone-success: @code-green-300;
+  --ds-background-tone-success-bold: @code-green-100;
+  --ds-text-tone-success-bold: @code-paper;
+  --ds-background-tone-warning: @code-orange-050;
+  --ds-text-tone-warning: @code-orange-300;
+  --ds-background-tone-warning-bold: @code-orange-100;
+  --ds-text-tone-warning-bold: @code-paper;
+  --ds-background-tone-danger: @code-red-050;
+  --ds-text-tone-danger: @code-red-300;
+  --ds-background-tone-danger-bold: @code-red-100;
+  --ds-text-tone-danger-bold: @code-paper;
+  --ds-shadow-1: 0 1px 2px rgba(31, 36, 48, 0.12), 0 1px 3px 1px rgba(11, 95, 209, 0.06);
+  --ds-shadow-2: 0 4px 12px -2px rgba(31, 36, 48, 0.14), 0 1px 3px rgba(11, 95, 209, 0.08);
+  --ds-shadow-3: 0 12px 32px -6px rgba(31, 36, 48, 0.22), 0 2px 6px rgba(11, 95, 209, 0.08);
+}
+
+// Thème « Programmation nuit »
+[data-theme='code-dark'] {
+  color-scheme: dark;
+  --ds-body-background-color: @code-night;
+  --ds-body-text-color: @code-night-text;
+  --ds-background-surface: @code-night;
+  --ds-background-surface-variant: @code-night-100;
+  --ds-background-surface-strong: @code-night-200;
+  --ds-background-overlay: @code-night-100;
+  --ds-text-default: @code-night-text;
+  --ds-text-muted: @code-night-muted;
+  --ds-border-subtle: @code-night-300;
+  --ds-border-strong: @code-night-steel;
+  --ds-focus-ring-color: @code-blue-200;
+  --ds-background-action-primary: @code-blue-200;
+  --ds-background-action-primary-hover: @code-blue-200-hover;
+  --ds-background-action-primary-active: @code-blue-200-active;
+  --ds-text-action-primary: @code-night;
+  --ds-background-action-secondary: @code-night;
+  --ds-background-action-secondary-hover: @code-night-100;
+  --ds-background-action-secondary-active: @code-night-200;
+  --ds-text-action-secondary: @code-cyan-200;
+  --ds-text-action-secondary-button: @code-blue-200;
+  --ds-text-action-tertiary: @code-blue-200;
+  --ds-background-action-tertiary-hover: @code-night-100;
+  --ds-background-action-tertiary-active: @code-night-200;
+  --ds-background-action-warning: @code-orange-200;
+  --ds-background-action-warning-hover: @code-orange-200-hover;
+  --ds-background-action-warning-active: @code-orange-200-active;
+  --ds-text-action-warning: @code-night;
+  --ds-background-action-danger: @code-red-100;
+  --ds-background-action-danger-hover: @code-red-100-hover;
+  --ds-background-action-danger-active: @code-red-100-active;
+  --ds-text-action-danger: @code-paper;
+  --ds-background-action-success: @code-green-100;
+  --ds-background-action-success-hover: @code-green-100-hover;
+  --ds-background-action-success-active: @code-green-100-active;
+  --ds-text-action-success: @code-paper;
+  --ds-text-success: @code-green-200;
+  --ds-text-warning: @code-orange-200;
+  --ds-text-danger: @code-red-200;
+  --ds-date-color-invalid: var(--ds-text-danger);
+  --ds-input-background: @code-night-100;
+  --ds-input-text: @code-night-text;
+  --ds-input-hint: @code-night-muted;
+  --ds-input-border: @code-night-steel;
+  --ds-input-ring-1: @code-blue-200;
+  --ds-input-ring-2: @code-cyan-200;
+  --ds-input-ring-3: @code-violet-200;
+  --ds-input-ring-4: @code-green-200;
+  --ds-input-border-success: @code-green-200;
+  --ds-input-border-error: @code-red-200;
+  --ds-control-border: @code-night-steel;
+  --ds-control-checked: @code-blue-200;
+  --ds-control-checked-hover: @code-blue-200-hover;
+  --ds-control-state-layer: @code-blue-200;
+  --ds-switch-track: @code-night-100;
+  --ds-switch-thumb: @code-night-steel;
+  --ds-switch-thumb-checked: @code-night;
+  --ds-switch-icon-checked: @code-blue-200;
+  --ds-background-option-hover: @code-night-200;
+  --ds-background-option-selected: @code-blue-900;
+  --ds-text-link: @code-blue-200;
+  --ds-text-link-hover: @code-blue-400;
+  --ds-text-link-visited: @code-violet-200;
+  --ds-background-inverse: @code-night-text;
+  --ds-text-inverse: @code-night;
+  --ds-text-action-inverse: @code-blue-100;
+  --ds-background-scrim: @code-scrim-night;
+  --ds-background-placeholder: @code-night-200;
+  --ds-background-placeholder-shine: @code-night-300;
+  --ds-background-tone-neutral: @code-night-200;
+  --ds-text-tone-neutral: @code-night-text;
+  --ds-background-tone-neutral-bold: @code-night-text;
+  --ds-text-tone-neutral-bold: @code-night;
+  --ds-background-tone-brand: @code-blue-900;
+  --ds-text-tone-brand: @code-blue-400;
+  --ds-background-tone-brand-bold: @code-blue-200;
+  --ds-text-tone-brand-bold: @code-night;
+  --ds-background-tone-accent: @code-yellow-900;
+  --ds-text-tone-accent: @code-yellow-200;
+  --ds-background-tone-accent-bold: @code-yellow-200;
+  --ds-text-tone-accent-bold: @code-night;
+  --ds-background-tone-success: @code-green-900;
+  --ds-text-tone-success: @code-green-400;
+  --ds-background-tone-success-bold: @code-green-200;
+  --ds-text-tone-success-bold: @code-night;
+  --ds-background-tone-warning: @code-orange-900;
+  --ds-text-tone-warning: @code-orange-200;
+  --ds-background-tone-warning-bold: @code-orange-200;
+  --ds-text-tone-warning-bold: @code-night;
+  --ds-background-tone-danger: @code-red-900;
+  --ds-text-tone-danger: @code-red-400;
+  --ds-background-tone-danger-bold: @code-red-200;
+  --ds-text-tone-danger-bold: @code-night;
+  --ds-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(230, 237, 243, 0.06);
+  --ds-shadow-2: 0 4px 16px -2px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(76, 154, 255, 0.12);
+  --ds-shadow-3: 0 12px 40px -6px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(76, 154, 255, 0.16);
+}
+
 // Familles non colorées (identiques dans les deux thèmes).
 :root {
   // spacing
@@ -259,6 +459,14 @@
     0.8,
     0.15
   ); // Sorties : fermeture d'un menu.
+  --ds-ease-pop: cubic-bezier(0.2, 0, 0, 1); // Rebond (ressort en Programmation, standard sinon).
+  // effets d'ambiance : intensité 0 (coupé) à 1 (actif) ; actifs en Programmation seulement.
+  --ds-fx-glow: 0; // Lueur colorée.
+  --ds-fx-sweep: 0; // Balayage lumineux, rayures, minuteur.
+  --ds-fx-border: 0; // Dégradé syntaxique en mouvement.
+  --ds-fx-cursor: 0; // Curseur bloc clignotant.
+  --ds-fx-type: 0; // Machine à écrire.
+  --ds-fx-pulse: 0; // Pulsation.
   // opacity
   --ds-opacity-disabled: 0.55; // Contrôle désactivé ou en chargement.
   --ds-opacity-state-hover: 0.08; // Halo de survol (ds-control-state-layer).
@@ -294,6 +502,41 @@
 }
 
 // Classes typographiques utilitaires.
+// Ambiance Programmation : valeurs non colorées (formes, typographie, rythme, effets).
+[data-theme='code'],
+[data-theme='code-dark'] {
+  --ds-fx-glow: 1;
+  --ds-fx-sweep: 1;
+  --ds-fx-border: 1;
+  --ds-fx-cursor: 1;
+  --ds-fx-type: 1;
+  --ds-fx-pulse: 1;
+  --ds-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ds-duration-instant: 80ms;
+  --ds-duration-short: 120ms;
+  --ds-duration-medium: 180ms;
+  --ds-duration-long: 260ms;
+  --ds-radius-xs: 3px;
+  --ds-button-radius: 4px;
+  --ds-input-radius: 6px;
+  --ds-radius-lg: 10px;
+  --ds-radius-xl: 14px;
+  --ds-font-display: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, monospace;
+  --ds-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, monospace;
+}
+
+// Moins de mouvement : les effets animés s'éteignent, les lueurs statiques restent.
+@media (prefers-reduced-motion: reduce) {
+  [data-theme^='code'] {
+    --ds-fx-sweep: 0;
+    --ds-fx-border: 0;
+    --ds-fx-cursor: 0;
+    --ds-fx-type: 0;
+    --ds-fx-pulse: 0;
+    --ds-ease-pop: cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
 .ds-text-display {
   font-family: var(--ds-font-display);
   font-size: var(--ds-font-size-display);

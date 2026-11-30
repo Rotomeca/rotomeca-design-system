@@ -18,6 +18,39 @@ header {
   backdrop-filter: saturate(1.2) blur(8px);
   box-shadow: inset 0 -1px 0 var(--ds-border-subtle);
   transition: box-shadow var(--_d-medium) var(--_ease);
+  position: relative;
+  overflow: hidden;
+}
+
+// Ambiance Programmation : filet aux couleurs syntaxiques qui défile sous l'en-tête.
+header::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: -100%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--ds-input-ring-1),
+    var(--ds-input-ring-2),
+    var(--ds-input-ring-3),
+    var(--ds-input-ring-4),
+    var(--ds-input-ring-1),
+    var(--ds-input-ring-2),
+    var(--ds-input-ring-3),
+    var(--ds-input-ring-4),
+    var(--ds-input-ring-1)
+  );
+  opacity: var(--_fx-border);
+  animation: rds-header-flow calc(var(--_fx-border) * 6s) linear infinite;
+}
+
+@keyframes rds-header-flow {
+  to {
+    transform: translateX(50%);
+  }
 }
 
 :host(:state(scrolled)) header {

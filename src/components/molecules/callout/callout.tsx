@@ -19,7 +19,7 @@ const TEMPLATE = (
       <span class="badge">
         <RotomecaIcon id="icon" />
       </span>
-      <p class="title" id="title">
+      <p class="title fx-cursor" id="title">
         <span id="title-text"></span>
         <slot name="title" id="title-slot"></slot>
       </p>
