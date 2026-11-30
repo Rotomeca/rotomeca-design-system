@@ -1,0 +1,14 @@
+// Rotomeca Design System — styles de page propres à l'ambiance « Bleu programmation ».
+// À importer dans la feuille globale du dépôt (design-system.less), après design-system-base.less.
+
+[data-theme^='code'] body,
+[data-theme^='code'] .body {
+  // Fond d'éditeur : grille de points discrète.
+  background-image: radial-gradient(color-mix(in srgb, var(--ds-border-strong) 28%, transparent) 1px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+[data-theme^='code'] ::selection {
+  color: var(--ds-text-action-primary);
+  background: var(--ds-background-action-primary);
+}

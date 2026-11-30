@@ -48,9 +48,7 @@
   <body class="body">
     <div class="toolbar">
       <h1>Rotomeca Design System</h1>
-      <rds-button id="theme-toggle" variant="secondary" icon-before="moon" label="Basculer le thème"
-        >Sombre</rds-button
-      >
+      <rds-theme-switcher icon-only></rds-theme-switcher>
     </div>
     <h2>Tokens (--ds-*)</h2>
     <div class="grid" id="tokens"></div>
@@ -528,8 +526,8 @@
     <h2>Paramètres d'affichage</h2>
     <div style="display: grid; gap: 1rem; max-width: 24rem">
       <rds-theme-switcher no-apply></rds-theme-switcher>
-      <rds-theme-switcher no-apply icon-only size="lg"></rds-theme-switcher>
-      <rds-theme-switcher no-apply full label="Thème (pleine largeur)"></rds-theme-switcher>
+      <rds-theme-switcher no-apply icon-only hide-labels size="lg"></rds-theme-switcher>
+      <rds-theme-switcher no-apply layout="stacked" label="Thème (pleine largeur)"></rds-theme-switcher>
     </div>
     <script>
       for (const [button, dialog] of [['open-d1', 'd1'], ['open-d2', 'd2'], ['open-dr1', 'dr1'], ['open-dr2', 'dr2']]) {
@@ -595,29 +593,6 @@
       // Exposé pour les `onclick` de démonstration (ex. `rds.toast(...)`).
       window.rds = rds;
 
-      // Bascule de thème : `data-theme` sur <html>, mémorisé si le stockage est disponible.
-      const root = document.documentElement;
-      const toggle = document.getElementById('theme-toggle');
-      const applyTheme = (theme) => {
-        root.dataset.theme = theme;
-        toggle.textContent = theme === 'dark' ? 'Clair' : 'Sombre';
-        toggle.setAttribute('icon-before', theme === 'dark' ? 'sun' : 'moon');
-        try {
-          localStorage.setItem('rds-playground-theme', theme);
-        } catch {
-          /* stockage indisponible : le thème n'est pas mémorisé */
-        }
-      };
-      let saved = null;
-      try {
-        saved = localStorage.getItem('rds-playground-theme');
-      } catch {
-        /* ignoré */
-      }
-      applyTheme(saved ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-      toggle.addEventListener('click', () =>
-        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'),
-      );
 
       document.getElementById('inputs').addEventListener('submit', (e) => {
         e.preventDefault();

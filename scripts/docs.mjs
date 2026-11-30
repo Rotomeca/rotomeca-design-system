@@ -247,8 +247,9 @@ const usedTags = (code) => [...code.matchAll(/<(rds-[a-z0-9-]+)/g)].map((m) => m
 // ───────────────────────── Gabarits HTML ─────────────────────────
 
 const THEME_BOOT =
-  "try{var m=localStorage.getItem('rds-theme')||'system';" +
-  "document.documentElement.setAttribute('data-theme',m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch(e){}";
+  "try{var m=localStorage.getItem('rds-theme')||'system',a=localStorage.getItem('rds-ambiance')==='programmation';" +
+  "var d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);" +
+  "document.documentElement.setAttribute('data-theme',a?(d?'code-dark':'code'):(d?'dark':'light'))}catch(e){}";
 
 function sidenav(activeKey) {
   const link = (href, label, key, icon = '') =>
@@ -319,7 +320,7 @@ function layout({
       </nav>
       <rds-flexbox slot="actions" gap="3" align="center">
         <rds-link href="${site.repository}" external>GitHub</rds-link>
-        <rds-theme-switcher icon-only></rds-theme-switcher>
+        <rds-theme-switcher icon-only hide-labels></rds-theme-switcher>
       </rds-flexbox>
     </rds-header>
     <div class="layout">

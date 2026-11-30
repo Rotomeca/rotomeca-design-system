@@ -10,6 +10,43 @@
   display: flex;
 }
 
-rds-segmented-control {
-  flex: 1;
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ds-space-4) var(--ds-space-6);
+  width: 100%;
+}
+
+:host([layout='stacked']) .wrap {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.group {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.lbl {
+  padding-inline: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ds-text-muted);
+}
+
+:host([hide-labels]) .lbl {
+  display: none;
+}
+
+:host([hide-ambiance]) #g-amb,
+:host([hide-mode]) #g-mode {
+  display: none;
+}
+
+:host([full]) rds-segmented-control,
+:host([layout='stacked']) rds-segmented-control {
+  width: 100%;
 }

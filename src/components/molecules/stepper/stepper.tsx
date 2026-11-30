@@ -1,4 +1,5 @@
 import { Define } from '../../../core/scripts/decorators';
+import { typeText } from '../../../core/scripts/utils/fx';
 import { TAG_STEPPER } from '../../../core/scripts/utils/tags';
 import { BaseElementInternal } from '../../base/BaseElementInternal';
 import style from './stepper.less';
@@ -8,7 +9,7 @@ export { RotomecaStepper };
 const TEMPLATE = (
   <div part="stepper">
     <p class="count" id="count"></p>
-    <p class="title" id="title"></p>
+    <p class="title fx-cursor" id="title"></p>
     <div class="bars" id="bars" aria-hidden="true"></div>
     <p class="next" id="next"></p>
   </div>
@@ -63,6 +64,9 @@ class RotomecaStepper extends BaseElementInternal {
     this.setStringAttribute('total', value);
   }
 
+  /** Dernier titre écrit (évite de relancer la frappe à chaque mise à jour). */
+  #_typed: string | null = null;
+
   protected update(): void {
     const steps = this.steps
       .split('|')
@@ -72,7 +76,11 @@ class RotomecaStepper extends BaseElementInternal {
     const current = Math.max(1, Math.min(count, this.current));
     this.setCSSProperty('--_n', String(count));
     this.require('#count').textContent = `Étape ${current} sur ${count}`;
-    this.require('#title').textContent = steps[current - 1] ?? '';
+    const title = steps[current - 1] ?? '';
+    if (title !== this.#_typed) {
+      this.#_typed = title;
+      typeText(this.require('#title'), title, this);
+    }
 
     const bars = this.require('#bars');
     if (bars.childElementCount !== count) {

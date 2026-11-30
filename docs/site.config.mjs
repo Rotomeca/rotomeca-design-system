@@ -33,6 +33,7 @@ export const levels = [
 export const guides = [
   { slug: 'demarrage', title: 'Démarrage', icon: 'rocket' },
   { slug: 'tokens', title: 'Tokens & thème', icon: 'palette' },
+  { slug: 'ambiances', title: 'Ambiances', icon: 'code' },
 ];
 
 const inputTags = [

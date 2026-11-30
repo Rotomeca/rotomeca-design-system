@@ -120,5 +120,6 @@ Le dossier `rotomeca-ds-handoff/` contient la conception validée du design syst
 - Pour porter une brique : `/rds-implement <Nom>` ; une phase entière : `/rds-phase <n>` ; vérifier une brique : `/rds-check <Nom>`.
 - Ordre de priorité en cas de conflit : ce `CLAUDE.md` > spec du composant (`docs/components/<Nom>.md`) > référence JS > captures.
 - Atomes utilitaires (importables par d'autres atomes) : `fragment`, `icon`, `message`, `button` / `icon-button`.
-- Thème sombre « Sous-bois » : `[data-theme='dark']` sur `<html>` ; tout composant se vérifie dans les deux thèmes.
+- Deux ambiances × deux modes sur `<html data-theme>` : `light` (Automne), `dark` (Sous-bois), `code` (Programmation), `code-dark` (Programmation nuit) ; tout composant se vérifie dans les quatre thèmes. Sélecteur : `rds-theme-switcher` / `setTheme({ ambiance, mode })`.
+- Effets d'ambiance : tokens d'intensité `--ds-fx-*` (0 en Automne, 1 en Programmation) lus via les raccourcis `--_fx-*` du mixin `base.less`. **Jamais de test d'ambiance dans un composant** ; une lueur s'écrit `calc(var(--_fx-glow) * 16px)`, une animation continue `calc(var(--_fx-pulse) * 1.6s)` (durée nulle = pas d'animation). Utilitaires : `fxLevel()`, `typeText()` (`src/core/scripts/utils/fx.ts`). Détail : `rotomeca-ds-handoff/docs/ambiance-programmation.md`.
 - Polices : `--ds-font-display` (Fraunces), `--ds-font-sans` (Figtree), `--ds-font-mono`.

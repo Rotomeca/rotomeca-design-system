@@ -59,6 +59,11 @@ p {
 
 // Étape en cours : dégradé des champs de saisie qui défile de gauche à droite (boucle sans raccord :
 // la dernière couleur reprend la première, et le décalage vaut exactement une largeur de motif).
+.bar[data-current] {
+  box-shadow: 0 0 calc(var(--_fx-glow) * 10px)
+    color-mix(in srgb, var(--ds-input-ring-1) calc(var(--_fx-glow) * 55%), transparent);
+}
+
 .bar[data-current]::after {
   background: linear-gradient(
     90deg,

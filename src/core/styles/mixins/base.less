@@ -11,6 +11,42 @@
     --_ease: var(--ds-ease-standard);
     --_ease-in: var(--ds-ease-emphasized-decelerate);
     --_ease-out: var(--ds-ease-emphasized-accelerate);
+    --_ease-pop: var(--ds-ease-pop, cubic-bezier(0.2, 0, 0, 1));
+    // Effets d'ambiance (0 = coupé, 1 = actif) : Programmation seulement.
+    --_fx-glow: var(--ds-fx-glow, 0);
+    --_fx-sweep: var(--ds-fx-sweep, 0);
+    --_fx-border: var(--ds-fx-border, 0);
+    --_fx-cursor: var(--ds-fx-cursor, 0);
+    --_fx-pulse: var(--ds-fx-pulse, 0);
+  }
+
+  // Curseur de terminal clignotant (largeur nulle hors ambiance).
+  .fx-cursor::after {
+    content: '';
+    display: inline-block;
+    vertical-align: -0.12em;
+    width: calc(var(--_fx-cursor) * 0.55em);
+    height: 1em;
+    margin-left: calc(var(--_fx-cursor) * 0.15em);
+    background: var(--ds-input-ring-1);
+    border-radius: 1px;
+    animation: rds-caret calc(var(--_fx-cursor) * 1.1s) steps(1) infinite;
+  }
+
+  @keyframes rds-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  // Texte « tapé » : copie complète pour les lecteurs d'écran.
+  .sr-typed {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   :host([hidden]) {

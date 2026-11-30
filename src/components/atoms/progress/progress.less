@@ -69,6 +69,41 @@
   transform: scaleX(var(--_p, 0));
   transform-origin: left center;
   transition: transform var(--_d-long) var(--_ease);
+  box-shadow: 0 0 calc(var(--_fx-glow) * 10px)
+    color-mix(in srgb, var(--_fill) calc(var(--_fx-glow) * 60%), transparent);
+}
+
+// Rayures animées, découpées à la largeur remplie (non déformées par le scaleX).
+.stripes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: calc(var(--_fx-sweep) * 0.9);
+  clip-path: inset(0 calc((1 - var(--_p, 0)) * 100%) 0 0);
+  transition: clip-path var(--_d-long) var(--_ease);
+}
+
+.stripes::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: -2rem;
+  background: repeating-linear-gradient(-45deg, rgb(255 255 255 / 28%) 0 0.5rem, transparent 0.5rem 1rem);
+  animation: rds-stripes calc(var(--_fx-sweep) * 0.9s) linear infinite;
+}
+
+@keyframes rds-stripes {
+  to {
+    transform: translateX(1.414rem);
+  }
+}
+
+:host(:state(indeterminate)) .stripes {
+  display: none;
 }
 
 :host(:state(indeterminate)) .bar {

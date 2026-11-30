@@ -32,6 +32,7 @@ const TEMPLATE = (
     <button class="close" id="close" type="button" aria-label="Fermer">
       <RotomecaIcon name="x" />
     </button>
+    <div class="timer" aria-hidden="true"></div>
   </div>
 );
 
@@ -55,6 +56,8 @@ const TEMPLATE = (
  * @fires rds-toast:action - Clic sur le bouton d'action.
  * @fires rds-toast:close - Fermeture.
  * @cssstate leaving - Animation de sortie en cours.
+ * @cssstate paused - Minuteur en pause (survol ou focus).
+ * @cssstate persistent - Pas de minuteur (`duration` à 0).
  *
  * @example
  * ```ts
@@ -114,6 +117,9 @@ class RotomecaToast extends BaseElementInternal {
     resources.listen(this, 'focusin', () => this.#_pause());
     resources.listen(this, 'focusout', () => this.#_resume());
     this.#_remaining = Number(this.duration);
+    this.setCSSProperty('--_dur', `${this.#_remaining}ms`);
+    if (this.#_remaining > 0) this._p_removeState('persistent');
+    else this._p_addState('persistent');
     this.#_resume();
   }
 
@@ -137,9 +143,11 @@ class RotomecaToast extends BaseElementInternal {
     clearTimeout(this.#_timer);
     if (this.#_start) this.#_remaining -= Date.now() - this.#_start;
     this.#_start = 0;
+    this._p_addState('paused');
   }
 
   #_resume(): void {
+    this._p_removeState('paused');
     if (!(this.#_remaining > 0)) return;
     this.#_start = Date.now();
     clearTimeout(this.#_timer);

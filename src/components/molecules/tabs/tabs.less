@@ -72,6 +72,12 @@ button rds-icon {
   height: 3px;
   width: 1px;
   background: var(--ds-control-checked);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ds-input-ring-1) calc(var(--_fx-border) * 100%), var(--ds-control-checked)),
+    color-mix(in srgb, var(--ds-input-ring-2) calc(var(--_fx-border) * 100%), var(--ds-control-checked)),
+    color-mix(in srgb, var(--ds-input-ring-3) calc(var(--_fx-border) * 100%), var(--ds-control-checked))
+  );
   border-radius: 3px 3px 0 0;
   z-index: 1;
   pointer-events: none;
