@@ -1,0 +1,121 @@
+<header class="page-head">
+  <h1>Ambiances</h1>
+  <div class="lead">
+    <p>
+      Deux ambiances partagent les mêmes briques et les mêmes tokens <code>--ds-*</code> : seules leurs
+      valeurs changent. <strong>Automne</strong> est sobre, <strong>Bleu programmation</strong> assume des
+      effets animés.
+    </p>
+  </div>
+</header>
+
+<h2 id="themes">Quatre thèmes</h2>
+<rds-table striped>
+  <table>
+    <thead>
+      <tr><th>Ambiance</th><th>Clair</th><th>Sombre</th><th>Esprit</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Automne</td>
+        <td><code>light</code></td>
+        <td><code>dark</code> (Sous-bois)</td>
+        <td>Marron, cuivre, ocre ; serif Fraunces ; rayons doux ; animations sobres.</td>
+      </tr>
+      <tr>
+        <td>Bleu programmation</td>
+        <td><code>code</code></td>
+        <td><code>code-dark</code></td>
+        <td>Bleu d’IDE et coloration syntaxique ; JetBrains Mono ; rayons serrés ; effets animés.</td>
+      </tr>
+    </tbody>
+  </table>
+</rds-table>
+<div class="code"><pre><code>&lt;html data-theme="code-dark"&gt;
+&lt;!-- ou --&gt;
+setTheme({ ambiance: 'programmation', mode: 'system' });</code></pre></div>
+<p>
+  Le composant <a href="{{base}}components/theme-switcher.html"><code>rds-theme-switcher</code></a>
+  (Ambiance + Mode) laisse l’utilisateur choisir et mémorise son réglage.
+</p>
+
+<h2 id="programmation">Bleu programmation</h2>
+<p>
+  La coloration syntaxique sert de palette : bleu d’action (lien, bouton d’IDE), cyan (types), jaune
+  (fonctions), violet (mots-clés, lien visité), vert (invite du terminal), orange (chaînes), rouge
+  (diagnostics). Les surfaces sont du papier / brume / givre en clair, et <code>#0d1117</code> en nuit.
+  Tous les couples texte / fond respectent AA (4.5:1) et les contours 3:1.
+</p>
+<ul>
+  <li>Rayons serrés : boutons 4 px, champs 6 px, surfaces 10 px, grandes surfaces 14 px.</li>
+  <li><strong>JetBrains Mono</strong> pour les titres et le code ; Figtree reste la police d’interface.</li>
+  <li>Rythme plus vif (80 / 120 / 180 / 260 ms) et courbe <code>--ds-ease-pop</code> en ressort.</li>
+  <li>Fond de page en grille de points, sélection de texte en bleu d’action.</li>
+</ul>
+<rds-callout icon="type" heading="Police à charger">
+  La bibliothèque ne charge aucune police : ajoutez JetBrains Mono (auto-hébergée de préférence) comme
+  Fraunces et Figtree. À défaut, la pile monospace du système est utilisée.
+</rds-callout>
+
+<h2 id="effets">Effets animés</h2>
+<p>
+  Chaque effet est piloté par un token d’intensité <code>--ds-fx-*</code> : <code>0</code> en Automne,
+  <code>1</code> en Programmation. Une lueur à 0 est transparente, une animation continue à 0 a une durée
+  nulle et ne tourne pas : Automne ne paie aucun coût.
+</p>
+<rds-table striped>
+  <table>
+    <thead>
+      <tr><th>Token</th><th>Effet</th><th>Où</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>--ds-fx-glow</code></td>
+        <td>Lueur colorée</td>
+        <td>Boutons pleins, champs au focus, switch, case, radio, contrôle segmenté, tag sélectionné, page courante, progression, étape courante, zone de dépôt, menus, modales, toasts, spinner</td>
+      </tr>
+      <tr>
+        <td><code>--ds-fx-sweep</code></td>
+        <td>Balayage, rayures, minuteur</td>
+        <td>Boutons pleins au survol, <code>rds-progress</code>, barre de temps restant des toasts</td>
+      </tr>
+      <tr>
+        <td><code>--ds-fx-border</code></td>
+        <td>Dégradé syntaxique en mouvement</td>
+        <td>Bordure tournante des cartes cliquables, indicateur des onglets, filet de l’en-tête</td>
+      </tr>
+      <tr>
+        <td><code>--ds-fx-cursor</code></td>
+        <td>Curseur bloc clignotant</td>
+        <td>Titres du stepper, des mises en avant et des modales</td>
+      </tr>
+      <tr>
+        <td><code>--ds-fx-type</code></td>
+        <td>Machine à écrire</td>
+        <td>Titre du stepper à chaque étape, titre de modale à l’ouverture</td>
+      </tr>
+      <tr>
+        <td><code>--ds-fx-pulse</code></td>
+        <td>Pulsation</td>
+        <td>Pastille <code>dot</code> des badges, statut « en ligne » des avatars</td>
+      </tr>
+    </tbody>
+  </table>
+</rds-table>
+<p>
+  Sous <code>prefers-reduced-motion: reduce</code>, les effets animés passent à 0 et la courbe redevient
+  standard ; seules les lueurs statiques restent.
+</p>
+
+<h2 id="utiliser">Écrire un composant compatible</h2>
+<ul>
+  <li>Ne jamais tester l’ambiance : tout passe par les tokens.</li>
+  <li>
+    Dans un composant, lire les raccourcis <code>--_fx-*</code> du mixin de base, par exemple
+    <code>calc(var(--_fx-glow) * 16px)</code>.
+  </li>
+  <li>
+    Pour une machine à écrire, utiliser <code>typeText(el, texte, hôte)</code> ; pour lire une intensité,
+    <code>fxLevel(el, '--ds-fx-*')</code>.
+  </li>
+</ul>
